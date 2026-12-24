@@ -22,11 +22,10 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:86px}
 a{color:var(--navy2)}
 header.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 70%);color:#fff;padding:20px 16px 18px;text-align:center;border-bottom:4px solid var(--gold)}
-.logo{height:104px;width:auto;margin:0 auto 8px;display:block}
-header.hero h1{margin:2px 0 0;font-size:21px;letter-spacing:.4px;line-height:1.25}
-header.hero .unit{font-size:30px;font-weight:800;letter-spacing:1px;color:var(--gold2);margin-top:2px}
-header.hero .place{font-size:14px;opacity:.92;margin-top:2px}
-header.hero .motto{font-style:italic;font-size:13px;opacity:.85;margin-top:8px}
+.herorow{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}
+.banner{flex:1;min-width:0;width:100%;display:block;border-radius:8px}
+.logo{height:86px;width:86px;object-fit:contain;display:block;flex:0 0 auto}
+header.hero .motto{font-style:italic;font-size:13px;opacity:.85;margin-top:10px}
 main{max-width:640px;margin:0 auto;padding:12px 12px 4px}
 section.page{display:none}
 section.page.active{display:block}
@@ -84,11 +83,11 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:14px 20px 6
 <body>
 
 <header class="hero">
-  <img class="logo" src="ala-logo.png" alt="American Legion Auxiliary emblem">
-  <h1>American Legion Auxiliary</h1>
-  <div class="unit">UNIT 33</div>
-  <div class="place">Beaumont, Texas &middot; District 2</div>
-  <div class="motto">&ldquo;In the Spirit of Service, Not Self&rdquo;</div>
+  <div class="herorow">
+    <img class="banner" src="banner.png" alt="American Legion Auxiliary — Beaumont, Texas — Unit 33">
+    <img class="logo" src="ala-logo.png" alt="American Legion Auxiliary emblem">
+  </div>
+  <div class="motto">District 2 &middot; &ldquo;In the Spirit of Service, Not Self&rdquo;</div>
 </header>
 
 <main>
