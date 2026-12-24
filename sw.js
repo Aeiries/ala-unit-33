@@ -1,5 +1,5 @@
-var CACHE = 'ala33-v1';
-var FILES = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png'];
+var CACHE = 'ala33-v2';
+var FILES = ['./', './index.html', './manifest.json', './ala-logo.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
 });

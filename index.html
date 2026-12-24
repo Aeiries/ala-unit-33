@@ -7,7 +7,7 @@
 <meta name="description" content="Member hub for American Legion Auxiliary Unit 33, Beaumont, Texas — meetings, calendar, programs, membership and resources.">
 <meta name="theme-color" content="#0a2240">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="ala-logo.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{
@@ -22,7 +22,7 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:86px}
 a{color:var(--navy2)}
 header.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 70%);color:#fff;padding:20px 16px 18px;text-align:center;border-bottom:4px solid var(--gold)}
-.poppy{width:64px;height:64px;margin:0 auto 6px;display:block}
+.logo{height:104px;width:auto;margin:0 auto 8px;display:block}
 header.hero h1{margin:2px 0 0;font-size:21px;letter-spacing:.4px;line-height:1.25}
 header.hero .unit{font-size:30px;font-weight:800;letter-spacing:1px;color:var(--gold2);margin-top:2px}
 header.hero .place{font-size:14px;opacity:.92;margin-top:2px}
@@ -84,16 +84,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:14px 20px 6
 <body>
 
 <header class="hero">
-  <svg class="poppy" viewBox="0 0 100 100" aria-hidden="true">
-    <g fill="#c8102e">
-      <ellipse cx="50" cy="32" rx="17" ry="22"/>
-      <ellipse cx="32" cy="50" rx="22" ry="17"/>
-      <ellipse cx="68" cy="50" rx="22" ry="17"/>
-      <ellipse cx="50" cy="68" rx="17" ry="22"/>
-    </g>
-    <circle cx="50" cy="50" r="11" fill="#141414"/>
-    <g fill="#c9a227"><circle cx="44" cy="44" r="2"/><circle cx="56" cy="44" r="2"/><circle cx="44" cy="56" r="2"/><circle cx="56" cy="56" r="2"/><circle cx="50" cy="50" r="2"/></g>
-  </svg>
+  <img class="logo" src="ala-logo.png" alt="American Legion Auxiliary — Texas logo">
   <h1>American Legion Auxiliary</h1>
   <div class="unit">UNIT 33</div>
   <div class="place">Beaumont, Texas &middot; District 2</div>
@@ -262,7 +253,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:14px 20px 6
 <nav class="bottom">
   <button data-page="home" class="active" onclick="go('home')"><span class="ic">&#9873;</span>Home</button>
   <button data-page="calendar" onclick="go('calendar')"><span class="ic">&#128197;</span>Calendar</button>
-  <button data-page="programs" onclick="go('programs')"><span class="ic">&#10047;</span>Programs</button>
+  <button data-page="programs" onclick="go('programs')"><span class="ic">&#9733;</span>Programs</button>
   <button data-page="membership" onclick="go('membership')"><span class="ic">&#127885;</span>Member</button>
   <button data-page="more" onclick="go('more')"><span class="ic">&#9776;</span>More</button>
 </nav>
