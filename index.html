@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALA Unit 33 — Beaumont, Texas</title>
+<meta name="description" content="Member hub for American Legion Auxiliary Unit 33, Beaumont, Texas — meetings, calendar, programs, membership and resources.">
+<meta name="theme-color" content="#0a2240">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --navy:#0a2240; --navy2:#123058; --gold:#c9a227; --gold2:#e8c95a;
+  --poppy:#c8102e; --poppy-dark:#9c0c24;
+  --bg:#f4f1ea; --card:#ffffff; --ink:#1c2430; --muted:#5b6572;
+  --line:#ddd6c8; --good:#1e7a46;
+  --radius:14px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:86px}
+a{color:var(--navy2)}
+header.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 70%);color:#fff;padding:20px 16px 18px;text-align:center;border-bottom:4px solid var(--gold)}
+.poppy{width:64px;height:64px;margin:0 auto 6px;display:block}
+header.hero h1{margin:2px 0 0;font-size:21px;letter-spacing:.4px;line-height:1.25}
+header.hero .unit{font-size:30px;font-weight:800;letter-spacing:1px;color:var(--gold2);margin-top:2px}
+header.hero .place{font-size:14px;opacity:.92;margin-top:2px}
+header.hero .motto{font-style:italic;font-size:13px;opacity:.85;margin-top:8px}
+main{max-width:640px;margin:0 auto;padding:12px 12px 4px}
+section.page{display:none}
+section.page.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(10,34,64,.05)}
+.card h2{margin:0 0 8px;font-size:17px;color:var(--navy)}
+.card h3{margin:12px 0 6px;font-size:15px;color:var(--navy)}
+.card p{margin:6px 0;line-height:1.45;font-size:14.5px}
+.small{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;background:var(--poppy);color:#fff;font-size:11px;font-weight:700;letter-spacing:.5px;padding:2px 8px;border-radius:20px;vertical-align:middle;margin-left:6px}
+.tag.gold{background:var(--gold);color:#221a00}
+.tag.navy{background:var(--navy)}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;border:none;border-radius:10px;padding:11px 14px;font-size:14.5px;font-weight:600;cursor:pointer;margin:4px 4px 4px 0}
+.btn.poppy{background:var(--poppy)} .btn.poppy:active{background:var(--poppy-dark)}
+.btn.gold{background:var(--gold);color:#221a00}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.sm{padding:7px 10px;font-size:13px;border-radius:8px}
+.btn.block{display:block;text-align:center;width:100%}
+.nextup{background:linear-gradient(150deg,#fff 60%,#fdf3d7);border-color:var(--gold)}
+.nextup .when{font-size:20px;font-weight:800;color:var(--navy)}
+.ann{border-left:4px solid var(--poppy);padding:2px 0 2px 10px;margin:10px 0}
+.ann .d{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.evt{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee7d8}
+.evt:last-child{border-bottom:none}
+.evt .datebox{flex:0 0 56px;text-align:center;background:var(--navy);color:#fff;border-radius:10px;padding:7px 2px;height:fit-content}
+.evt .datebox .mo{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--gold2)}
+.evt .datebox .dy{font-size:21px;font-weight:800;line-height:1.05}
+.evt .datebox .yr{font-size:10.5px;opacity:.85}
+.evt .info{flex:1;min-width:0}
+.evt .info .t{font-weight:700;font-size:15px}
+.evt .info .s{font-size:13px;color:var(--muted);line-height:1.4}
+.prog{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.prog h3{margin:0 0 4px;font-size:15.5px;color:var(--navy)}
+.prog p{margin:4px 0;font-size:14px;line-height:1.45}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #f0ead9;font-size:14.5px}
+.kv:last-child{border-bottom:none}
+.kv b{color:var(--navy);text-align:right}
+.progress{height:14px;background:#eee7d8;border-radius:8px;overflow:hidden;margin:6px 0}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--poppy),var(--gold));width:0%}
+input,select,textarea{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;margin:4px 0 10px;background:#fff;font-family:inherit}
+label{font-size:13px;font-weight:700;color:var(--navy);letter-spacing:.3px}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--navy);display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 10px rgba(0,0,0,.25)}
+nav.bottom button{flex:1;background:none;border:none;color:#cfd8e6;font-size:11px;padding:9px 2px 8px;cursor:pointer;font-family:inherit}
+nav.bottom button .ic{display:block;font-size:20px;line-height:1.1}
+nav.bottom button.active{color:#fff}
+nav.bottom button.active .ic{color:var(--gold2)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:14px 20px 6px;line-height:1.6}
+.notice{background:#fdf3d7;border:1px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.45;margin-bottom:12px}
+.hidden{display:none}
+.officer{padding:8px 0;border-bottom:1px solid #f0ead9}
+.officer:last-child{border-bottom:none}
+.officer .role{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--poppy)}
+.officer .name{font-size:15.5px;font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="poppy" viewBox="0 0 100 100" aria-hidden="true">
+    <g fill="#c8102e">
+      <ellipse cx="50" cy="32" rx="17" ry="22"/>
+      <ellipse cx="32" cy="50" rx="22" ry="17"/>
+      <ellipse cx="68" cy="50" rx="22" ry="17"/>
+      <ellipse cx="50" cy="68" rx="17" ry="22"/>
+    </g>
+    <circle cx="50" cy="50" r="11" fill="#141414"/>
+    <g fill="#c9a227"><circle cx="44" cy="44" r="2"/><circle cx="56" cy="44" r="2"/><circle cx="44" cy="56" r="2"/><circle cx="56" cy="56" r="2"/><circle cx="50" cy="50" r="2"/></g>
+  </svg>
+  <h1>American Legion Auxiliary</h1>
+  <div class="unit">UNIT 33</div>
+  <div class="place">Beaumont, Texas &middot; District 2</div>
+  <div class="motto">&ldquo;In the Spirit of Service, Not Self&rdquo;</div>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="page active" id="page-home">
+  <div class="card nextup">
+    <h2>Next Up</h2>
+    <div id="nextUp"><p class="small">Loading&hellip;</p></div>
+  </div>
+
+  <div class="card">
+    <h2>Meetings &amp; Post Home</h2>
+    <div id="meetingInfo"></div>
+    <p><b>American Legion Post 33</b><br>1320 Pennsylvania Ave<br>Beaumont, TX 77701</p>
+    <p class="small">Mailing: PO Box 7325, Beaumont, TX 77726</p>
+    <a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=American+Legion+Post+33+1320+Pennsylvania+Ave+Beaumont+TX+77701">Directions</a>
+    <a class="btn sm ghost" href="tel:+14098339593">Call Post 33</a>
+    <p class="small">Buddy Check Lunch — free for veterans, second Fridays, 11:00 AM&ndash;1:00 PM, hosted by American Legion Post 33 or VFW 1806.</p>
+    <button class="btn sm gold" onclick="toggleEdit('meetingEdit')">Edit meeting info</button>
+    <div id="meetingEdit" class="hidden">
+      <label>Unit meeting day &amp; time (e.g. 2nd Thursday, 6:30 PM)</label>
+      <input id="fMeeting" placeholder="Not set yet">
+      <label>Meeting notes</label>
+      <input id="fMeetingNotes" placeholder="e.g. Executive meeting 30 minutes before">
+      <button class="btn sm poppy" onclick="saveMeeting()">Save</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Announcements</h2>
+    <div id="annList"></div>
+    <button class="btn sm gold" onclick="toggleEdit('annEdit')">+ Add announcement</button>
+    <div id="annEdit" class="hidden">
+      <label>Title</label><input id="fAnnTitle" placeholder="Announcement title">
+      <label>Details</label><textarea id="fAnnBody" rows="3" placeholder="What should members know?"></textarea>
+      <button class="btn sm poppy" onclick="saveAnn()">Post announcement</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>About Unit 33</h2>
+    <p>The American Legion Auxiliary is the world&rsquo;s largest women&rsquo;s patriotic service organization. Unit 33 serves veterans, military members, and their families in Beaumont and Southeast Texas, alongside American Legion Post 33 — chartered in 1919, one of the first posts in Texas.</p>
+    <p>Unit 33 members deliver Christmas stockings to area nursing homes, support women veterans at the Waco VA, help fellow members through the Auxiliary Emergency Fund, and stand behind every Post 33 event.</p>
+  </div>
+</section>
+
+<!-- ============ CALENDAR ============ -->
+<section class="page" id="page-calendar">
+  <div class="notice">Dates below are the Department of Texas and National dates for the 2026&ndash;2027 year, checked December 2026. Always confirm on <a href="https://alatexas.org" target="_blank" rel="noopener">alatexas.org</a> before traveling.</div>
+  <div class="card">
+    <h2>Calendar &amp; Deadlines</h2>
+    <div id="evtList"></div>
+    <button class="btn sm gold" onclick="toggleEdit('evtEdit')">+ Add unit event</button>
+    <div id="evtEdit" class="hidden">
+      <label>Event title</label><input id="fEvtTitle" placeholder="e.g. Poppy distribution — Parkdale Mall">
+      <label>Date</label><input id="fEvtDate" type="date">
+      <label>Details</label><input id="fEvtSub" placeholder="Time, place, who to contact">
+      <button class="btn sm poppy" onclick="saveEvt()">Add event</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRAMS ============ -->
+<section class="page" id="page-programs">
+  <div class="card">
+    <h2>Our Programs</h2>
+    <p class="small">The work of the Auxiliary, program by program. Tap a link for the Department or National page.</p>
+  </div>
+  <div id="progList"></div>
+</section>
+
+<!-- ============ MEMBERSHIP ============ -->
+<section class="page" id="page-membership">
+  <div class="card">
+    <h2>Renew Your Membership</h2>
+    <p>The membership year runs <b>January 1 &ndash; December 31</b>. Members not renewed by <b>January 31</b> are delinquent — and Auxiliary Emergency Fund eligibility depends on staying current.</p>
+    <a class="btn poppy block" target="_blank" rel="noopener" href="https://www.alaforveterans.org/renew/">Renew online at ALAforVeterans.org</a>
+    <a class="btn block" href="tel:+13175694570">Renew by phone: (317) 569-4570</a>
+    <p class="small">Have your member ID (on your membership card) ready for phone renewal. You can also renew by check through Unit 33 — bring it to any meeting.</p>
+  </div>
+
+  <div class="card">
+    <h2>Texas Membership Goals 2026&ndash;2027</h2>
+    <div class="kv"><span>50% — Homecoming</span><b>Nov 11, 2026</b></div>
+    <div class="kv"><span>85% — Spring Training</span><b>Mar 15, 2027</b></div>
+    <div class="kv"><span>95% — Prom (National Poppy Day)</span><b>May 28, 2027</b></div>
+    <div class="kv"><span>100% — Tryouts</span><b>Jul 4, 2027</b></div>
+    <h3>Unit 33 progress</h3>
+    <div class="progress"><div id="goalBar"></div></div>
+    <p class="small"><span id="goalText">Not set yet.</span></p>
+    <button class="btn sm gold" onclick="toggleEdit('goalEdit')">Update progress</button>
+    <div id="goalEdit" class="hidden">
+      <label>Current % of goal</label><input id="fGoalPct" type="number" min="0" max="100" placeholder="e.g. 72">
+      <label>Members renewed</label><input id="fGoalCount" type="number" min="0" placeholder="e.g. 82">
+      <label>Unit goal</label><input id="fGoalTarget" type="number" min="0" placeholder="e.g. 114">
+      <button class="btn sm poppy" onclick="saveGoal()">Save</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Who Can Join?</h2>
+    <p>Membership in the American Legion Auxiliary is open to:</p>
+    <p>&bull; Grandmothers, mothers, sisters, spouses, and direct or adopted female descendants of a member of The American Legion<br>
+    &bull; Women who are themselves eligible for membership in The American Legion<br>
+    &bull; Grandmothers, mothers, sisters, spouses, and direct or adopted female descendants of a veteran who died in service or after honorable discharge</p>
+    <p>Junior membership is for members under 18. Ask any Unit 33 officer about joining, or start at the national site:</p>
+    <a class="btn block" target="_blank" rel="noopener" href="https://www.alaforveterans.org/join/">Join the ALA</a>
+  </div>
+</section>
+
+<!-- ============ MORE ============ -->
+<section class="page" id="page-more">
+  <div class="card">
+    <h2>Unit 33 Officers</h2>
+    <div id="officerList"></div>
+    <button class="btn sm gold" onclick="toggleEdit('offEdit')">Edit officers</button>
+    <div id="offEdit" class="hidden">
+      <p class="small">One per line, in this format: Role | Name | Phone (phone optional)</p>
+      <textarea id="fOfficers" rows="7" placeholder="President | Jane Doe | 409-555-0100"></textarea>
+      <button class="btn sm poppy" onclick="saveOfficers()">Save officers</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>District &amp; Department Officers 2026&ndash;2027</h2>
+    <div class="officer"><div class="role">Department President (Texas)</div><div class="name">Candy Zavala</div></div>
+    <div class="officer"><div class="role">2nd Division President</div><div class="name">Penny Honaker</div></div>
+    <div class="officer"><div class="role">2nd District President</div><div class="name">Rhonda Vickery</div></div>
+    <p class="small">From the Department of Texas officers page, December 2026.</p>
+  </div>
+
+  <div class="card">
+    <h2>Resources</h2>
+    <a class="btn block ghost" target="_blank" rel="noopener" href="https://alatexas.org">ALA Department of Texas — alatexas.org</a>
+    <a class="btn block ghost" target="_blank" rel="noopener" href="https://www.alaforveterans.org">ALA National — ALAforVeterans.org</a>
+    <a class="btn block ghost" target="_blank" rel="noopener" href="https://www.girls-state.org">Texas Bluebonnet Girls State</a>
+    <a class="btn block ghost" target="_blank" rel="noopener" href="https://www.legion.org">The American Legion</a>
+    <a class="btn block ghost" target="_blank" rel="noopener" href="https://www.va.gov">U.S. Department of Veterans Affairs</a>
+    <h3>Veterans Crisis Line</h3>
+    <p>Dial <b>988</b>, then press <b>1</b> — or text <b>838255</b>. Free, confidential, 24/7, for veterans and those who love them.</p>
+    <a class="btn poppy block" href="tel:988">Call 988</a>
+  </div>
+
+  <div class="card">
+    <h2>Backup &amp; Sharing</h2>
+    <p class="small">Announcements, unit events, officers, meeting info, and membership progress added in this app live on this device. Export a backup to share them or move to a new phone. Importing <b>merges</b> — it adds what&rsquo;s missing and never deletes what&rsquo;s here.</p>
+    <button class="btn sm" onclick="exportData()">Export backup</button>
+    <label class="btn sm ghost" style="display:inline-block">Import backup<input type="file" accept=".json,application/json" class="hidden" onchange="importData(this)"></label>
+    <p class="small" id="backupMsg"></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  American Legion Auxiliary &middot; Unit 33 &middot; Beaumont, Texas<br>
+  1320 Pennsylvania Ave, Beaumont, TX 77701<br>
+  Member hub for Unit 33 members and friends. Official information: alatexas.org &middot; ALAforVeterans.org
+</footer>
+
+<nav class="bottom">
+  <button data-page="home" class="active" onclick="go('home')"><span class="ic">&#9873;</span>Home</button>
+  <button data-page="calendar" onclick="go('calendar')"><span class="ic">&#128197;</span>Calendar</button>
+  <button data-page="programs" onclick="go('programs')"><span class="ic">&#10047;</span>Programs</button>
+  <button data-page="membership" onclick="go('membership')"><span class="ic">&#127885;</span>Member</button>
+  <button data-page="more" onclick="go('more')"><span class="ic">&#9776;</span>More</button>
+</nav>
+
+<script>
+var KEY='ala33-v1';
+var PROGRAMS=[
+ {n:'Poppy Program',d:'The red poppy is our symbol of remembrance. Poppy funds go directly to veterans and their families — rehabilitation, comfort items, and support. Volunteers distribute poppies around Memorial Day and Veterans Day.',k:'National Poppy Day: May 28, 2027',u:'https://alatexas.org/programs/poppy/'},
+ {n:'Texas Bluebonnet Girls State',d:'A week of hands-on citizenship for Texas girls who have finished their junior year — they build cities, campaign, and govern. Unit 33 sponsors local delegates.',k:'Jun 13–19, 2027 · Texas Lutheran, Seguin · $550/delegate · Unit reservations Feb 1 – May 1, 2027',u:'https://alatexas.org/gs-registration/'},
+ {n:'Veterans Affairs & Rehabilitation (VA&R)',d:'Our oldest program: serving veterans in VA hospitals and at home — comfort items, visits, rides, and standing up for the care they earned. Unit 33 recently donated binders to the Women\u2019s RISE Unit at the Waco VA.',k:'Year-round',u:'https://alatexas.org/programs/var/'},
+ {n:'Auxiliary Emergency Fund (AEF)',d:'Members helping members. Grants of up to $2,400 for eligible members facing a sudden financial hardship — including Unit 33 members after Hurricane Harvey flooding.',k:'Members current for 3 consecutive years are eligible to apply',u:'https://www.alaforveterans.org/programs/auxiliary-emergency-fund/'},
+ {n:'Children & Youth',d:'Protecting and supporting children of veterans and military families — school supplies, youth hero awards, and the annual Children & Youth month in April.',k:'Children & Youth Month: April',u:'https://alatexas.org/programs/children-and-youth/'},
+ {n:'Education & Scholarships',d:'Promoting quality education and getting scholarship information to the students who earned a shot at it — children, grandchildren, and great-grandchildren of veterans.',k:'Department scholarships due May 1, 2027 · National scholarships due Mar 1, 2027',u:'https://alatexas.org/programs/scholarships/'},
+ {n:'Americanism',d:'Patriotism in action: flag etiquette and retirement, the Americanism Essay Contest, and civic education for youth.',k:'Essay contest runs through the school year',u:'https://alatexas.org/programs/americanism/'},
+ {n:'Junior Activities',d:'Members under 18 learn service and leadership alongside senior members — patch programs, service projects, and their own meetings and honors.',k:'For members under 18',u:'https://www.alaforveterans.org/programs/junior-member-activities/'},
+ {n:'National Security',d:'Supporting military families at home: working with recruiters, POW/MIA remembrance, Wreaths Across America, and Quilts of Valor all count toward National Security.',k:'Wreaths Across America: December',u:'https://alatexas.org/programs/national-security/'},
+ {n:'Community Service',d:'Showing up for Beaumont: nursing-home visits and Christmas stockings, neighborhood events at Post 33, and a hand wherever the community needs one.',k:'Year-round',u:'https://alatexas.org/programs/community-service/'}
+];
+var EVENTS=[
+ {d:'2027-01-31',t:'Membership renewal deadline',s:'Members not renewed for 2027 by today are delinquent. Renew online, by phone (317) 569-4570, or through the unit.'},
+ {d:'2027-02-01',t:'Girls State reservations open — Units',s:'ALA Units can reserve delegate spots for Texas Bluebonnet Girls State 2027 (through May 1). $550 per delegate.'},
+ {d:'2027-02-15',t:'Girls State reservations open — Schools',s:'Schools may reserve Girls State spots directly, through May 1, 2027.'},
+ {d:'2027-03-01',t:'National scholarships due',s:'National scholarship applications due to the Department Education committee.'},
+ {d:'2027-03-15',t:'Membership goal: 85%',s:'Texas "Spring Training" deadline — units at 85% of goal are entered in the $75 drawing.'},
+ {d:'2027-05-01',t:'Girls State reservations close',s:'Last day to reserve delegate spots for the 2027 session.'},
+ {d:'2027-05-01',t:'Department scholarships due',s:'Department of Texas scholarship applications due today.'},
+ {d:'2027-05-28',t:'National Poppy Day · Membership goal: 95%',s:'Wear a poppy. Texas "Prom" deadline — units at 95% of goal entered in the $50 drawing.'},
+ {d:'2027-05-31',t:'Memorial Day',s:'Honor and remember. Poppy distribution and Post 33 ceremonies.'},
+ {d:'2027-06-13',t:'Texas Bluebonnet Girls State begins',s:'June 13–19, 2027 · Texas Lutheran University, Seguin, TX.'},
+ {d:'2027-07-04',t:'Independence Day · Membership goal: 100%',s:'Texas "Tryouts" deadline — units at 100% of goal entered in the $25 drawing.'},
+ {d:'2027-07-08',t:'Department Convention — Austin',s:'July 8–11, 2027 · Renaissance Austin Hotel. Ask for the American Legion Convention rate.'},
+ {d:'2027-08-27',t:'National Convention — Kansas City',s:'August 27 – September 2, 2027 · Kansas City, MO.'},
+ {d:'2027-11-11',t:'Veterans Day',s:'Post 33 and City of Beaumont veterans events.'}
+];
+var SEED_ANN=[
+ {date:'Dec 19, 2026',title:'Thank you, Unit 33!',body:'Texas 2nd District thanked Unit 33 for delivering 39 Christmas stockings to area nursing homes. Well done, ladies.'},
+ {date:'2026–2027',title:'New membership year is underway',body:'Renew before January 31 to stay current — and keep your Auxiliary Emergency Fund eligibility. Renew online, by phone at (317) 569-4570, or at any meeting.'}
+];
+var SEED_OFFICERS=[
+ {role:'President',name:'',phone:''},{role:'Vice President',name:'',phone:''},
+ {role:'Secretary',name:'',phone:''},{role:'Treasurer',name:'',phone:''},
+ {role:'Chaplain',name:'',phone:''},{role:'Historian',name:'',phone:''},
+ {role:'Sergeant-at-Arms',name:'',phone:''}
+];
+function load(){ try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}} }
+function store(d){ localStorage.setItem(KEY,JSON.stringify(d)); }
+function data(){ var d=load(); if(!d.ann) d.ann=SEED_ANN.slice(); if(!d.officers) d.officers=SEED_OFFICERS.slice(); if(!d.events) d.events=[]; if(!d.meeting) d.meeting={when:'',notes:''}; if(!d.goal) d.goal={pct:null,count:'',target:''}; return d; }
+function save(d){ store(d); render(); }
+function go(p){ document.querySelectorAll('section.page').forEach(function(s){s.classList.remove('active')}); document.getElementById('page-'+p).classList.add('active'); document.querySelectorAll('nav.bottom button').forEach(function(b){b.classList.toggle('active',b.dataset.page===p)}); window.scrollTo(0,0); }
+function toggleEdit(id){ document.getElementById(id).classList.toggle('hidden'); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
+function fmtDate(iso){ var p=iso.split('-'); var dt=new Date(+p[0],+p[1]-1,+p[2]); return {mo:dt.toLocaleString('en-US',{month:'short'}).toUpperCase(),dy:dt.getDate(),yr:dt.getFullYear(),long:dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}; }
+function buddyChecks(){ var out=[]; var now=new Date(); for(var i=0;i<8;i++){ var y=now.getFullYear(),m=now.getMonth()+i; var first=new Date(y,m,1); var off=(5-first.getDay()+7)%7; var d=new Date(y,m,1+off+7); if(d>=new Date(now.getFullYear(),now.getMonth(),now.getDate())) out.push({d:d.toISOString().slice(0,10),t:'Buddy Check Lunch',s:'Second Friday · 11:00 AM–1:00 PM · Free lunch for veterans · Post 33 or VFW 1806'}); if(out.length>=3) break; } return out; }
+function allEvents(){ var d=data(); var list=EVENTS.concat(d.events).concat(buddyChecks()); list.sort(function(a,b){return a.d<b.d?-1:1}); return list; }
+function render(){
+  var d=data();
+  // Next up
+  var today=new Date().toISOString().slice(0,10);
+  var upcoming=allEvents().filter(function(e){return e.d>=today});
+  var nu=document.getElementById('nextUp');
+  if(upcoming.length){ var e=upcoming[0]; var f=fmtDate(e.d); nu.innerHTML='<div class="when">'+esc(f.long)+'</div><p style="font-size:16px"><b>'+esc(e.t)+'</b></p><p>'+esc(e.s)+'</p>'; }
+  else nu.innerHTML='<p class="small">No upcoming dates loaded.</p>';
+  // Meeting
+  var mi=document.getElementById('meetingInfo');
+  if(d.meeting.when){ mi.innerHTML='<p><span class="tag">UNIT MEETING</span></p><p style="font-size:16px"><b>'+esc(d.meeting.when)+'</b></p>'+(d.meeting.notes?'<p class="small">'+esc(d.meeting.notes)+'</p>':''); }
+  else mi.innerHTML='<div class="notice" style="margin-bottom:8px">Unit 33&rsquo;s regular meeting day &amp; time isn&rsquo;t published online — an officer can set it here once, and it will show on every phone that imports the unit backup.</div>';
+  document.getElementById('fMeeting').value=d.meeting.when||''; document.getElementById('fMeetingNotes').value=d.meeting.notes||'';
+  // Announcements
+  document.getElementById('annList').innerHTML=d.ann.map(function(a,i){return '<div class="ann"><div class="d">'+esc(a.date)+'</div><p style="margin:2px 0"><b>'+esc(a.title)+'</b></p><p style="margin:2px 0">'+esc(a.body)+'</p><button class="btn sm ghost" onclick="delAnn('+i+')">Remove</button></div>'}).join('')||'<p class="small">No announcements.</p>';
+  // Events
+  document.getElementById('evtList').innerHTML=allEvents().map(function(e){ var f=fmtDate(e.d); return '<div class="evt"><div class="datebox"><div class="mo">'+f.mo+'</div><div class="dy">'+f.dy+'</div><div class="yr">'+f.yr+'</div></div><div class="info"><div class="t">'+esc(e.t)+'</div><div class="s">'+esc(e.s)+'</div></div></div>'}).join('');
+  // Programs
+  document.getElementById('progList').innerHTML=PROGRAMS.map(function(p){return '<div class="prog"><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p><p><span class="tag navy">'+esc(p.k)+'</span></p><a class="btn sm ghost" target="_blank" rel="noopener" href="'+p.u+'">Learn more</a></div>'}).join('');
+  // Officers
+  document.getElementById('officerList').innerHTML=d.officers.map(function(o){return '<div class="officer"><div class="role">'+esc(o.role)+'</div><div class="name">'+(o.name?esc(o.name):'<span class="small">To be added by the unit</span>')+'</div>'+(o.phone?'<a href="tel:'+esc(o.phone.replace(/[^0-9+]/g,''))+'">'+esc(o.phone)+'</a>':'')+'</div>'}).join('');
+  document.getElementById('fOfficers').value=d.officers.map(function(o){return o.role+' | '+(o.name||'')+' | '+(o.phone||'')}).join('\n');
+  // Goal
+  if(d.goal.pct!=null && d.goal.pct!==''){ document.getElementById('goalBar').style.width=Math.min(100,+d.goal.pct)+'%'; document.getElementById('goalText').textContent=d.goal.pct+'% of goal'+(d.goal.count?' — '+d.goal.count+' renewed':'')+(d.goal.target?' of '+d.goal.target:''); }
+  else { document.getElementById('goalBar').style.width='0%'; document.getElementById('goalText').textContent='Not set yet — the membership chairman can update it here.'; }
+}
+function saveMeeting(){ var d=data(); d.meeting={when:document.getElementById('fMeeting').value.trim(),notes:document.getElementById('fMeetingNotes').value.trim()}; save(d); toggleEdit('meetingEdit'); }
+function saveAnn(){ var t=document.getElementById('fAnnTitle').value.trim(); if(!t) return; var d=data(); var now=new Date(); d.ann.unshift({date:now.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),title:t,body:document.getElementById('fAnnBody').value.trim()}); document.getElementById('fAnnTitle').value=''; document.getElementById('fAnnBody').value=''; save(d); toggleEdit('annEdit'); }
+function delAnn(i){ var d=data(); d.ann.splice(i,1); save(d); }
+function saveEvt(){ var t=document.getElementById('fEvtTitle').value.trim(); var dt=document.getElementById('fEvtDate').value; if(!t||!dt) return; var d=data(); d.events.push({d:dt,t:t,s:document.getElementById('fEvtSub').value.trim()}); document.getElementById('fEvtTitle').value=''; document.getElementById('fEvtSub').value=''; save(d); toggleEdit('evtEdit'); go('calendar'); }
+function saveGoal(){ var d=data(); d.goal={pct:document.getElementById('fGoalPct').value,count:document.getElementById('fGoalCount').value,target:document.getElementById('fGoalTarget').value}; save(d); toggleEdit('goalEdit'); }
+function saveOfficers(){ var lines=document.getElementById('fOfficers').value.split('\n').map(function(s){return s.trim()}).filter(Boolean); var d=data(); d.officers=lines.map(function(l){ var p=l.split('|').map(function(s){return s.trim()}); return {role:p[0]||'Officer',name:p[1]||'',phone:p[2]||''}; }); save(d); toggleEdit('offEdit'); }
+function exportData(){ var d=data(); var blob=new Blob([JSON.stringify({app:'ala-unit-33',version:1,exported:new Date().toISOString(),data:d},null,2)],{type:'application/json'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ala-unit-33-backup.json'; a.click(); document.getElementById('backupMsg').textContent='Backup downloaded.'; }
+function importData(inp){ var f=inp.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ try{ var j=JSON.parse(r.result); var inc=j.data||j; var d=data(); if(inc.meeting && inc.meeting.when) d.meeting=inc.meeting; if(inc.goal && inc.goal.pct!=null && inc.goal.pct!=='') d.goal=inc.goal; if(Array.isArray(inc.ann)){ var seen={}; d.ann.concat(inc.ann).forEach(function(a){ var k=a.title+'|'+a.date; if(!seen[k]){seen[k]=1;} }); var have={}; d.ann.forEach(function(a){have[a.title+'|'+a.date]=1}); inc.ann.forEach(function(a){ if(!have[a.title+'|'+a.date]) d.ann.push(a); }); } if(Array.isArray(inc.events)){ var haveE={}; d.events.forEach(function(e){haveE[e.d+'|'+e.t]=1}); inc.events.forEach(function(e){ if(!haveE[e.d+'|'+e.t]) d.events.push(e); }); } if(Array.isArray(inc.officers)){ inc.officers.forEach(function(o){ if(!o.name) return; var ex=d.officers.filter(function(x){return x.role===o.role})[0]; if(ex){ ex.name=o.name; if(o.phone) ex.phone=o.phone; } else d.officers.push(o); }); } save(d); document.getElementById('backupMsg').textContent='Backup imported and merged.'; }catch(e){ document.getElementById('backupMsg').textContent='That file could not be read as a backup.'; } }; r.readAsText(f); inp.value=''; }
+render();
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+</script>
+</body>
+</html>
